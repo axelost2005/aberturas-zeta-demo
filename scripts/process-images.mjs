@@ -65,6 +65,8 @@ async function buildLogo() {
 
   await sharp(disc).resize(384, 384).png({ compressionLevel: 9 }).toFile(join(OUT, 'logo-zeta.png'));
   await sharp(disc).resize(384, 384).webp({ quality: 92 }).toFile(join(OUT, 'logo-zeta.webp'));
+  // Version chica para el header y el pie, que lo muestran a 46 y 52 px.
+  await sharp(disc).resize(128, 128).webp({ quality: 90 }).toFile(join(OUT, 'logo-zeta-128.webp'));
   // Favicons sobre disco blanco (mejor legibilidad en pestanas oscuras).
   await sharp(disc).resize(180, 180).png().toFile('public/apple-touch-icon.png');
   await sharp(disc).resize(32, 32).png().toFile('public/favicon-32.png');
