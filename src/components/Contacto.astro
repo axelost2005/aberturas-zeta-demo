@@ -1,0 +1,357 @@
+---
+import Icon from './Icon.astro';
+import { empresa, cta } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const year = new Date().getFullYear();
+---
+
+<section class="section contacto on-dark blueprint" id="contacto">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <div>
+        <p class="mono sec-head__eyebrow">Contacto</p>
+        <h2>Contanos qué vano tenés que resolver.</h2>
+        <p class="lead">
+          Te respondemos con el precio actualizado y, si hace falta, te decimos
+          qué conviene: una medida de catálogo o una fabricada a medida.
+        </p>
+      </div>
+      <div class="cta-final__btns">
+        <a class="btn btn--light" href="#cotizador">Pedir presupuesto</a>
+        <a class="btn btn--ghost-light" href={cta.presupuestoGeneral} target="_blank" rel="noopener">
+          <Icon name="wa" class="btn__ico" />
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="datos reveal">
+      <ul class="datos__list">
+        <li>
+          <span class="mono">Local</span>
+          <a href={empresa.mapsUrl} target="_blank" rel="noopener">
+            <Icon name="pin" class="i" />
+            <span>{empresa.direccion}<br />{empresa.ciudad}, {empresa.provincia}</span>
+          </a>
+        </li>
+        <li>
+          <span class="mono">Teléfono y WhatsApp</span>
+          <a href={empresa.telefonoLink}>
+            <Icon name="phone" class="i" /><span>{empresa.telefono}</span>
+          </a>
+          <a href={cta.presupuestoGeneral} target="_blank" rel="noopener">
+            <Icon name="wa" class="i" /><span>Abrir chat de WhatsApp</span>
+          </a>
+        </li>
+        <li>
+          <span class="mono">Email</span>
+          <a href={`mailto:${empresa.email}`}>
+            <Icon name="mail" class="i" /><span>{empresa.email}</span>
+          </a>
+        </li>
+        <li>
+          <span class="mono">Redes</span>
+          <a href={empresa.instagram} target="_blank" rel="noopener">
+            <Icon name="ig" class="i" /><span>{empresa.instagramHandle}</span>
+          </a>
+          <a href={empresa.facebook} target="_blank" rel="noopener">
+            <Icon name="fb" class="i" /><span>Aberturas Zeta en Facebook</span>
+          </a>
+        </li>
+        <li>
+          <span class="mono">Horarios</span>
+          <p class="datos__pend">
+            <Icon name="clock" class="i" />
+            <span>A confirmar con la empresa antes de publicar.</span>
+          </p>
+        </li>
+      </ul>
+
+      <!-- Mapa bajo demanda: no se contacta a Google hasta que el usuario lo pide -->
+      <div class="mapa">
+        <div class="mapa__ph" data-mapa>
+          <svg viewBox="0 0 400 300" aria-hidden="true" class="mapa__grid">
+            <defs>
+              <pattern id="mgrid" width="34" height="34" patternUnits="userSpaceOnUse">
+                <path d="M34 0H0v34" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="400" height="300" fill="url(#mgrid)" />
+            <path d="M0 196h400" stroke="rgba(124,198,236,.35)" stroke-width="10" />
+            <path d="M256 0v300" stroke="rgba(255,255,255,.14)" stroke-width="6" />
+            <circle cx="256" cy="196" r="8" fill="#7cc6ec" />
+            <circle cx="256" cy="196" r="17" fill="none" stroke="#7cc6ec" stroke-opacity=".45" />
+          </svg>
+          <div class="mapa__body">
+            <p class="mono">Bv. 27 de Febrero 3905 · Rosario</p>
+            <button class="btn btn--light btn--sm" type="button" data-mapa-btn>
+              Ver el mapa
+            </button>
+            <a class="link-arrow link-arrow--light" href={empresa.mapsUrl} target="_blank" rel="noopener">
+              Abrir en Google Maps <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot__top">
+      <a class="foot__brand" href="#inicio">
+        <img src={`${base}/img/logo-zeta.webp`} width="52" height="52" alt="" loading="lazy" />
+        <span>
+          <strong>Aberturas Zeta</strong>
+          <span class="mono">Ventanas · Puertas · Rejas · Mosquiteros</span>
+        </span>
+      </a>
+      <nav class="foot__nav" aria-label="Navegación del pie">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#a-medida">A medida</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="foot__bottom">
+      <p>© {year} Aberturas Zeta · {empresa.direccion}, {empresa.ciudad}, {empresa.provincia}</p>
+      <p class="foot__demo">
+        Demo conceptual no oficial, desarrollada con fines de presentación.
+        <a href={empresa.tiendaActual} target="_blank" rel="noopener nofollow">Sitio actual de la empresa</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contacto {
+    background: var(--ink);
+  }
+  .cta-final {
+    display: grid;
+    gap: clamp(1.75rem, 0.8rem + 3vw, 3rem);
+    align-items: end;
+    padding-bottom: clamp(2.5rem, 1.4rem + 3.4vw, 4rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .cta-final h2 {
+    font-size: var(--t-h2);
+    max-width: 16ch;
+    margin-top: 1rem;
+  }
+  .cta-final .lead {
+    margin-top: 1.1rem;
+    max-width: 46ch;
+  }
+  .cta-final__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .datos {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3.4vw, 3.5rem);
+    padding-top: clamp(2.5rem, 1.4rem + 3.4vw, 4rem);
+    align-items: start;
+  }
+  .datos__list {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .datos__list > li {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .datos__list .mono {
+    color: #6fbde8;
+    font-size: 0.6rem;
+  }
+  .datos__list a,
+  .datos__pend {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-block: 0.5rem;
+    color: #cfd6da;
+    text-decoration: none;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: color 0.2s var(--ease);
+  }
+  .datos__list a:hover {
+    color: #fff;
+  }
+  .datos__list :global(.i) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex: none;
+    color: #7cc6ec;
+  }
+  .datos__pend {
+    color: #8b979e;
+    font-style: italic;
+  }
+
+  .mapa__ph {
+    position: relative;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #12181c;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    min-height: 280px;
+    display: grid;
+  }
+  .mapa__grid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mapa__grid .mlbl {
+    font-family: var(--f-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    fill: #7d8a91;
+  }
+  .mapa__body {
+    position: relative;
+    align-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    padding: clamp(1.1rem, 0.8rem + 1vw, 1.5rem);
+    background: linear-gradient(to top, rgba(14, 18, 21, 0.96), rgba(14, 18, 21, 0));
+  }
+  .mapa__body .mono {
+    width: 100%;
+    color: #9aa6ad;
+    font-size: 0.6rem;
+  }
+  .link-arrow--light {
+    color: #7cc6ec;
+    border-color: rgba(124, 198, 236, 0.3);
+  }
+  .link-arrow--light:hover {
+    border-color: #7cc6ec;
+  }
+  .mapa iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    border: 0;
+    display: block;
+  }
+
+  /* --- pie --- */
+  .foot {
+    background: #0a0d0f;
+    padding-block: clamp(2.25rem, 1.4rem + 2.6vw, 3.25rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .foot__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .foot__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+  }
+  .foot__brand img {
+    border-radius: 50%;
+  }
+  .foot__brand span {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .foot__brand strong {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .foot__brand .mono {
+    color: #7d8a91;
+    font-size: 0.58rem;
+  }
+  .foot__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.4rem;
+  }
+  .foot__nav a {
+    display: inline-block;
+    padding-block: 0.45rem;
+    color: #9aa6ad;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .foot__nav a:hover {
+    color: #fff;
+  }
+  .foot__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.6rem;
+    font-size: 0.8rem;
+    color: #6f7c83;
+  }
+  .foot__demo a {
+    color: #8b979e;
+    text-underline-offset: 3px;
+  }
+  .foot__demo a:hover {
+    color: #fff;
+  }
+
+  @media (min-width: 860px) {
+    .cta-final {
+      grid-template-columns: 1.2fr auto;
+    }
+    .datos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .datos__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+  }
+  @media (min-width: 1100px) {
+    .datos {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 4.5rem;
+    }
+  }
+</style>
+
+<script>
+  // Carga diferida del mapa: ningún pedido a Google hasta el clic del usuario.
+  const btn = document.querySelector('[data-mapa-btn]');
+  btn?.addEventListener('click', () => {
+    const host = document.querySelector('[data-mapa]');
+    if (!host) return;
+    const f = document.createElement('iframe');
+    f.src =
+      'https://www.google.com/maps?q=Bv.%2027%20de%20Febrero%203905,%20Rosario,%20Santa%20Fe&output=embed';
+    f.loading = 'lazy';
+    f.title = 'Mapa de la ubicación de Aberturas Zeta en Bv. 27 de Febrero 3905, Rosario';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    host.replaceWith(f);
+  });
+</script>

@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import { empresa } from '../data/site.js';
+
+const {
+  title = 'Aberturas Zeta — Ventanas, puertas y rejas a medida en Rosario',
+  description = 'Ventanas corredizas, puertas de chapa y aluminio, rejas, mosquiteros y persianas. Cientos de medidas estándar y fabricación a medida, con colocación. Local en Bv. 27 de Febrero 3905, Rosario.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '');
+const ogImage = `${Astro.site}og-aberturas-zeta.jpg`.replace(/([^:])\/\//g, '$1/');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${canonical}#negocio`,
+  name: 'Aberturas Zeta',
+  description:
+    'Fábrica y venta de aberturas: ventanas corredizas, puertas de chapa y aluminio, puertas reja, rejas, mosquiteros, persianas PVC, aireadores y placas de interior. Productos estándar y fabricación a medida, con servicio de colocación.',
+  url: canonical,
+  image: ogImage,
+  logo: `${Astro.site}img/logo-zeta.png`.replace(/([^:])\/\//g, '$1/'),
+  telephone: '+54 341 549-3327',
+  email: empresa.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: empresa.direccion,
+    addressLocality: empresa.ciudad,
+    addressRegion: empresa.provincia,
+    postalCode: empresa.cp,
+    addressCountry: 'AR',
+  },
+  areaServed: { '@type': 'City', name: 'Rosario' },
+  sameAs: [empresa.instagram, empresa.facebook],
+  makesOffer: [
+    'Ventanas corredizas de aluminio',
+    'Puertas de chapa',
+    'Puertas de aluminio',
+    'Puertas reja',
+    'Rejas para ventana',
+    'Mosquiteros',
+    'Persianas PVC',
+    'Aireadores',
+    'Rajas verticales',
+    'Placas de interior',
+    'Aberturas a medida',
+    'Colocación de aberturas',
+  ].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name: n } })),
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e1215" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="icon" href={`${base}/favicon-32.png`} sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`${base}/fonts/archivo-var-latin.woff2`}
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aberturas Zeta" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aberturas Zeta — aberturas a medida en Rosario" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Analytics: la estructura está lista (eventos de CTA y envío del
+         cotizador identificados por data-attributes), pero no se carga ningún
+         script de terceros ni se envía dato alguno hasta que la empresa
+         autorice su propia cuenta. -->
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Ir al contenido principal</a>
+    <slot />
+
+    <style is:global>
+      .skip {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, -120%);
+        z-index: 200;
+        background: var(--ink);
+        color: #fff;
+        padding: 0.85rem 1.4rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 0 0 var(--r) var(--r);
+        transition: transform 0.2s var(--ease);
+      }
+      .skip:focus {
+        transform: translate(-50%, 0);
+      }
+    </style>
+  </body>
+</html>

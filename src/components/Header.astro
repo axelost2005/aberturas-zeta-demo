@@ -1,0 +1,393 @@
+---
+import Icon from './Icon.astro';
+import { empresa, cta } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const nav = [
+  { h: '#catalogo', t: 'Catálogo' },
+  { h: '#a-medida', t: 'A medida' },
+  { h: '#proceso', t: 'Cómo trabajamos' },
+  { h: '#preguntas', t: 'Preguntas' },
+  { h: '#contacto', t: 'Contacto' },
+];
+---
+
+<header class="hdr" id="hdr" data-hdr>
+  <div class="hdr__in wrap">
+    <a class="brand" href="#inicio" aria-label="Aberturas Zeta — ir al inicio">
+      <img
+        class="brand__mark"
+        src={`${base}/img/logo-zeta.webp`}
+        width="46"
+        height="46"
+        alt=""
+        fetchpriority="high"
+      />
+      <span class="brand__txt">
+        <span class="brand__name">Aberturas Zeta</span>
+        <span class="brand__sub mono">Rosario · Santa Fe</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        {nav.map((n) => <li><a href={n.h}>{n.t}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__cta">
+      <a class="hdr__tel mono" href={empresa.telefonoLink}>
+        <Icon name="phone" class="i" /><span>{empresa.telefono}</span>
+      </a>
+      <a class="btn btn--sm" href="#cotizador">Pedir presupuesto</a>
+    </div>
+
+    <a class="icon-btn" href={empresa.telefonoLink} aria-label={`Llamar al ${empresa.telefono}`}>
+      <Icon name="phone" class="i" />
+    </a>
+
+    <button
+      class="burger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      data-burger
+    >
+      <span class="burger__box" aria-hidden="true"><i></i><i></i></span>
+      <span class="sr-only">Abrir menú</span>
+    </button>
+  </div>
+
+  <!-- Menú móvil -->
+  <div class="msheet" id="menu-movil" data-sheet hidden>
+    <div class="msheet__in">
+      <nav aria-label="Navegación móvil">
+        <ul class="msheet__nav">
+          {nav.map((n, i) => (
+            <li>
+              <a href={n.h} data-sheet-link>
+                <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                {n.t}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="msheet__acts">
+        <a class="btn btn--block" href="#cotizador" data-sheet-link>Pedir presupuesto</a>
+        <a class="btn btn--ghost btn--block" href={cta.presupuestoGeneral} target="_blank" rel="noopener">
+          <Icon name="wa" class="btn__ico" />Consultar por WhatsApp
+        </a>
+      </div>
+      <div class="msheet__meta">
+        <a href={empresa.telefonoLink}><Icon name="phone" class="i" />{empresa.telefono}</a>
+        <a href={empresa.mapsUrl} target="_blank" rel="noopener">
+          <Icon name="pin" class="i" />{empresa.direccion}, {empresa.ciudad}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .hdr[data-stuck] {
+    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+  }
+  .hdr__in {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand__mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+  }
+  .brand__txt {
+    display: grid;
+    line-height: 1.1;
+  }
+  .brand__name {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .brand__sub {
+    font-size: 0.62rem;
+    color: var(--steel-2);
+    letter-spacing: 0.16em;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(0.75rem, -0.4rem + 1.9vw, 1.9rem);
+  }
+  .nav a {
+    display: inline-block;
+    padding: 0.4rem 0;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--graphite);
+    text-decoration: none;
+    position: relative;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: var(--zeta-deep);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease);
+  }
+  .nav a:hover {
+    color: var(--ink);
+  }
+  .nav a:hover::after,
+  .nav a[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+
+  .hdr__cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hdr__tel {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--graphite);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    font-size: 0.76rem;
+    text-transform: none;
+  }
+  .hdr__tel:hover {
+    color: var(--zeta-deep);
+  }
+  .hdr__tel :global(.i) {
+    width: 15px;
+    height: 15px;
+    color: var(--zeta-deep);
+  }
+
+  .burger,
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    cursor: pointer;
+    color: var(--ink);
+    text-decoration: none;
+    flex: none;
+  }
+  .burger {
+    margin-right: -8px;
+  }
+  .icon-btn :global(.i) {
+    width: 19px;
+    height: 19px;
+    color: var(--zeta-deep);
+  }
+  .icon-btn:hover {
+    border-color: var(--zeta-deep);
+  }
+  .burger__box {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+  .burger__box i {
+    display: block;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.28s var(--ease), opacity 0.2s var(--ease);
+  }
+  .burger[aria-expanded='true'] .burger__box i:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+  .burger[aria-expanded='true'] .burger__box i:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+
+  /* --- hoja móvil --- */
+  .msheet {
+    position: fixed;
+    inset: 76px 0 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: sheetIn 0.28s var(--ease);
+  }
+  .msheet[hidden] {
+    display: none;
+  }
+  @keyframes sheetIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  .msheet__in {
+    padding: 1.5rem var(--gut) 3rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+  .msheet__nav {
+    display: grid;
+  }
+  .msheet__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.05rem 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .msheet__nav .mono {
+    color: var(--zeta-deep);
+    font-size: 0.68rem;
+  }
+  .msheet__acts {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .msheet__meta {
+    display: grid;
+    gap: 0.85rem;
+    font-size: 0.92rem;
+  }
+  .msheet__meta a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .msheet__meta :global(.i) {
+    width: 17px;
+    height: 17px;
+    color: var(--zeta-deep);
+    flex: none;
+  }
+
+  @media (max-width: 979px) {
+    .nav,
+    .hdr__cta {
+      display: none;
+    }
+  }
+  @media (max-width: 979px) {
+    .hdr__in {
+      gap: 0.6rem;
+    }
+  }
+  @media (min-width: 980px) {
+    .burger,
+    .icon-btn,
+    .msheet {
+      display: none !important;
+    }
+    .hdr__in {
+      min-height: 84px;
+      gap: 2rem;
+    }
+  }
+  @media (min-width: 1160px) {
+    .hdr__tel {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const hdr = document.querySelector('[data-hdr]');
+  const burger = document.querySelector('[data-burger]');
+  const sheet = document.querySelector('[data-sheet]');
+
+  // Estado "pegado" del header
+  const sentinel = document.createElement('div');
+  sentinel.setAttribute('aria-hidden', 'true');
+  document.body.prepend(sentinel);
+  new IntersectionObserver(
+    ([e]) => hdr?.toggleAttribute('data-stuck', !e.isIntersecting),
+    { rootMargin: '-4px 0px 0px 0px' }
+  ).observe(sentinel);
+
+  // Menú móvil
+  const setMenu = (open) => {
+    burger?.setAttribute('aria-expanded', String(open));
+    const sr = burger?.querySelector('.sr-only');
+    if (sr) sr.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+    if (sheet) sheet.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () =>
+    setMenu(burger.getAttribute('aria-expanded') !== 'true')
+  );
+  document.querySelectorAll('[data-sheet-link]').forEach((a) =>
+    a.addEventListener('click', () => setMenu(false))
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && burger?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      (burger as HTMLElement).focus();
+    }
+  });
+  const mq = window.matchMedia('(min-width: 980px)');
+  mq.addEventListener('change', (e) => e.matches && setMenu(false));
+
+  // Sección activa en la navegación de escritorio
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav a')];
+  const targets = links
+    .map((l) => document.querySelector(l.getAttribute('href') || ''))
+    .filter(Boolean) as Element[];
+  if (targets.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((l) =>
+            l.toggleAttribute('aria-current', l.getAttribute('href') === `#${en.target.id}`)
+          );
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    targets.forEach((t) => spy.observe(t));
+  }
+</script>

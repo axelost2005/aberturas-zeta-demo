@@ -1,0 +1,159 @@
+---
+import Icon from './Icon.astro';
+import { cta } from '../data/site.js';
+
+const caminos = [
+  {
+    n: '01',
+    k: 'Medida estándar',
+    t: 'Ya sé qué medida necesito',
+    d: 'Corredizas, mosquiteros, rejas, aireadores, rajas, placas y puertas se manejan en medidas de catálogo. Mirás la categoría, nos decís la medida y te pasamos precio y disponibilidad.',
+    puntos: ['Medidas de catálogo', 'Consulta de disponibilidad', 'Retiro en el local o envío a coordinar'],
+    btn: 'Ver el catálogo',
+    href: '#catalogo',
+    ico: 'layers',
+  },
+  {
+    n: '02',
+    k: 'Fabricación a medida',
+    t: 'Mi vano no es una medida común',
+    d: 'Fabricamos íntegramente a medida, en distintas líneas, colores y vidrios. Si no estás seguro de cómo medir, te guiamos: con una foto del vano y dos números alcanza para empezar.',
+    puntos: ['Cualquier medida', 'Elección de línea, color y vidrio', 'Con opción de colocación'],
+    btn: 'Consultar fabricación a medida',
+    href: '#a-medida',
+    ico: 'ruler',
+  },
+];
+---
+
+<section class="section caminos" id="caminos">
+  <div class="wrap">
+    <div class="sec-head sec-head--wide reveal">
+      <p class="mono sec-head__eyebrow">Por dónde empezar</p>
+      <h2>Dos caminos. El tuyo depende de una sola cosa: la medida.</h2>
+      <p class="lead">
+        No es lo mismo comprar una ventana de catálogo que resolver un vano que no
+        entra en ninguna medida común. Elegí el camino que te corresponde y te
+        llevamos directo a lo que necesitás.
+      </p>
+    </div>
+
+    <div class="caminos__grid">
+      {caminos.map((c, i) => (
+        <article class="camino reveal" style={`--d:${i * 90}ms`}>
+          <header class="camino__top">
+            <span class="mono camino__n">{c.n}</span>
+            <Icon name={c.ico} class="camino__ico" />
+          </header>
+          <p class="mono camino__k">{c.k}</p>
+          <h3>{c.t}</h3>
+          <p class="camino__d">{c.d}</p>
+          <ul class="camino__list">
+            {c.puntos.map((p) => (
+              <li><Icon name="check" class="i" />{p}</li>
+            ))}
+          </ul>
+          <a class="btn btn--ghost" href={c.href}>{c.btn}</a>
+        </article>
+      ))}
+    </div>
+
+    <p class="caminos__foot reveal">
+      ¿No sabés en cuál caés?
+      <a class="link-arrow" href={cta.asesoramiento} target="_blank" rel="noopener">
+        Pedir asesoramiento por WhatsApp
+        <Icon name="arrow" />
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .caminos__grid {
+    display: grid;
+    gap: clamp(1rem, 0.4rem + 1.8vw, 1.75rem);
+  }
+  .camino {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.6rem, 1rem + 2vw, 2.5rem);
+    background: var(--bone);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+  .camino:hover {
+    border-color: #cfd6d1;
+    background: var(--bone-2);
+  }
+  .camino__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .camino__n {
+    color: var(--steel-2);
+  }
+  .camino__top :global(.camino__ico) {
+    width: 26px;
+    height: 26px;
+    color: var(--zeta-deep);
+  }
+  .camino__k {
+    color: var(--zeta-deep);
+    margin-top: 0.25rem;
+  }
+  .camino h3 {
+    font-size: var(--t-h3);
+    margin-top: -0.6rem;
+  }
+  .camino__d {
+    color: var(--steel);
+    max-width: 46ch;
+  }
+  .camino__list {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.91rem;
+  }
+  .camino__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--graphite);
+  }
+  .camino__list :global(.i) {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: var(--zeta-deep);
+    flex: none;
+  }
+  .camino .btn {
+    align-self: start;
+    margin-top: 0.9rem;
+  }
+
+  .caminos__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-top: clamp(2rem, 1.2rem + 2vw, 3rem);
+    padding-top: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+    border-top: 1px solid var(--line);
+    color: var(--steel);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 780px) {
+    .caminos__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

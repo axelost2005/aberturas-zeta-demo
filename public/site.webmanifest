@@ -1,0 +1,13 @@
+{
+  "name": "Aberturas Zeta",
+  "short_name": "Zeta",
+  "start_url": "/aberturas-zeta-demo/",
+  "scope": "/aberturas-zeta-demo/",
+  "display": "standalone",
+  "background_color": "#0e1215",
+  "theme_color": "#0e1215",
+  "icons": [
+    { "src": "/aberturas-zeta-demo/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/aberturas-zeta-demo/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

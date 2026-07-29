@@ -1,0 +1,124 @@
+---
+import Icon from './Icon.astro';
+import { faqs, cta } from '../data/site.js';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section class="section faq bg-bone" id="preguntas">
+  <div class="wrap faq__in">
+    <div class="faq__head reveal">
+      <p class="mono sec-head__eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que nos preguntan antes de comprar.</h2>
+      <p class="lead">
+        Si algo no está acá, escribinos: contestamos nosotros, no un formulario
+        automático.
+      </p>
+      <a class="btn btn--ghost" href={cta.asesoramiento} target="_blank" rel="noopener">
+        <Icon name="wa" class="btn__ico" />
+        Hacer otra pregunta
+      </a>
+    </div>
+
+    <ul class="faq__list reveal">
+      {faqs.map((f) => (
+        <li>
+          <details name="faq">
+            <summary>
+              <span>{f.q}</span>
+              <Icon name="plus" class="i" />
+            </summary>
+            <div class="faq__a"><p>{f.a}</p></div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</section>
+
+<style>
+  .faq__in {
+    display: grid;
+    gap: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+    align-items: start;
+  }
+  .faq__head {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+  .faq__head h2 {
+    font-size: var(--t-h2);
+    max-width: 15ch;
+  }
+  .faq__head .lead {
+    max-width: 40ch;
+  }
+  .faq__head .btn {
+    margin-top: 0.5rem;
+  }
+
+  .faq__list li {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__list li:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.3rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.02rem;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary:hover {
+    color: var(--zeta-deep);
+  }
+  .faq summary :global(.i) {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    color: var(--zeta-deep);
+    transition: transform 0.3s var(--ease);
+  }
+  .faq details[open] summary :global(.i) {
+    transform: rotate(45deg);
+  }
+  .faq__a {
+    padding-bottom: 1.4rem;
+    max-width: 62ch;
+  }
+  .faq__a p {
+    font-size: 0.95rem;
+    color: var(--steel);
+  }
+
+  @media (min-width: 940px) {
+    .faq__in {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+    .faq__head {
+      position: sticky;
+      top: 108px;
+    }
+  }
+</style>

@@ -1,0 +1,227 @@
+---
+import Icon from './Icon.astro';
+import { empresa, cta, wa } from '../data/site.js';
+
+const bloques = [
+  {
+    ico: 'store',
+    t: 'Local en Rosario',
+    d: 'Bv. 27 de Febrero 3905. Podés ver el producto antes de comprar, consultar la disponibilidad en el momento y sacarte las dudas cara a cara.',
+  },
+  {
+    ico: 'tools',
+    t: 'Colocación con personal capacitado',
+    d: 'No te dejamos con la abertura en el piso. Si querés, la colocamos nosotros; se cotiza aparte según el trabajo.',
+  },
+  {
+    ico: 'ruler',
+    t: 'Estándar y a medida en el mismo lugar',
+    d: 'Cientos de productos estándar en catálogo y fabricación íntegra a medida, en distintas líneas, colores y vidrios.',
+  },
+  {
+    ico: 'truck',
+    t: 'Retiro en el local o envío a coordinar',
+    d: 'Retirás por Bv. 27 de Febrero o acordamos el envío con vos según el volumen y la zona.',
+  },
+  {
+    ico: 'card',
+    t: 'Efectivo y otras formas a acordar',
+    d: 'Trabajamos efectivo y otras modalidades que se conversan según la compra.',
+  },
+  {
+    ico: 'layers',
+    t: 'Cuenta mayorista',
+    d: 'Corralones, constructores y arquitectos tienen lista mayorista propia. Si comprás por volumen o para obra, pasanos el listado y lo cotizamos.',
+    cta: {
+      t: 'Consultar por obra o volumen',
+      h: wa(
+        'Hola Aberturas Zeta, compro para obra / por volumen y quiero consultar por la lista mayorista.'
+      ),
+    },
+  },
+];
+---
+
+<section class="section confianza" id="confianza">
+  <div class="wrap">
+    <div class="sec-head sec-head--wide reveal">
+      <p class="mono sec-head__eyebrow">Por qué comprarnos a nosotros</p>
+      <h2>Un local, gente que atiende y la abertura resuelta de punta a punta.</h2>
+      <p class="lead">
+        Nada de esto es una promesa de folleto: es cómo funciona el negocio hoy.
+      </p>
+    </div>
+
+    <ul class="conf-grid">
+      {bloques.map((b, i) => (
+        <li class="conf reveal" style={`--d:${(i % 3) * 70}ms`}>
+          <Icon name={b.ico} class="conf__ico" />
+          <h3>{b.t}</h3>
+          <p>{b.d}</p>
+          {b.cta && (
+            <a class="link-arrow" href={b.cta.h} target="_blank" rel="noopener">
+              {b.cta.t}
+              <Icon name="arrow" />
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <!-- Espacio reservado: no inventamos testimonios -->
+    <aside class="resenas reveal">
+      <div class="resenas__copy">
+        <p class="mono">Espacio reservado · demo</p>
+        <h3>Acá van las opiniones reales de los clientes.</h3>
+        <p>
+          En la versión final este bloque muestra reseñas verificables de Google
+          o testimonios autorizados por los propios clientes. Preferimos dejarlo
+          vacío antes que inventar opiniones que nadie escribió.
+        </p>
+      </div>
+      <ul class="resenas__slots" aria-hidden="true">
+        <li><span></span><span></span><span></span></li>
+        <li><span></span><span></span><span></span></li>
+        <li><span></span><span></span><span></span></li>
+      </ul>
+    </aside>
+
+    <div class="conf__cta reveal">
+      <p>¿Querés ver el producto antes de decidir?</p>
+      <div class="conf__btns">
+        <a class="btn btn--ghost" href={empresa.mapsUrl} target="_blank" rel="noopener">
+          <Icon name="pin" class="btn__ico" />
+          Cómo llegar al local
+        </a>
+        <a class="btn" href={cta.asesoramiento} target="_blank" rel="noopener">
+          <Icon name="wa" class="btn__ico" />
+          Pedir asesoramiento
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .conf-grid {
+    display: grid;
+    gap: clamp(1.5rem, 0.6rem + 2.4vw, 2.5rem) clamp(1.5rem, 0.5rem + 2.6vw, 3rem);
+  }
+  .conf {
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+  .conf :global(.conf__ico) {
+    width: 24px;
+    height: 24px;
+    color: var(--zeta-deep);
+    margin-bottom: 0.35rem;
+  }
+  .conf h3 {
+    font-size: var(--t-h4);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+  }
+  .conf p {
+    font-size: 0.92rem;
+    color: var(--steel);
+    max-width: 42ch;
+  }
+
+  .resenas {
+    display: grid;
+    gap: clamp(1.5rem, 0.8rem + 2.4vw, 2.75rem);
+    align-items: center;
+    margin-top: clamp(2.75rem, 1.5rem + 3.4vw, 4.5rem);
+    padding: clamp(1.5rem, 0.9rem + 2.2vw, 2.75rem);
+    background: var(--bone);
+    border: 1px dashed #cbc6bb;
+    border-radius: var(--r-lg);
+  }
+  .resenas__copy {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .resenas .mono {
+    color: var(--steel-2);
+  }
+  .resenas h3 {
+    font-size: var(--t-h4);
+    letter-spacing: -0.022em;
+  }
+  .resenas p:not(.mono) {
+    font-size: 0.92rem;
+    color: var(--steel);
+    max-width: 52ch;
+  }
+  .resenas__slots {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .resenas__slots li {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r);
+  }
+  .resenas__slots span {
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--line-soft);
+  }
+  .resenas__slots span:nth-child(1) {
+    width: 82%;
+  }
+  .resenas__slots span:nth-child(2) {
+    width: 96%;
+  }
+  .resenas__slots span:nth-child(3) {
+    width: 44%;
+    background: #e3dfd6;
+  }
+
+  .conf__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.1rem;
+    margin-top: clamp(2rem, 1.2rem + 2.4vw, 3rem);
+    padding-top: clamp(1.5rem, 1rem + 1.6vw, 2rem);
+    border-top: 1px solid var(--line);
+  }
+  .conf__cta p {
+    font-size: var(--t-h4);
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .conf__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 660px) {
+    .conf-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .resenas__slots {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 1020px) {
+    .conf-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .resenas {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+  }
+</style>

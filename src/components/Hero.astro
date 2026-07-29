@@ -1,0 +1,260 @@
+---
+import Icon from './Icon.astro';
+import { cta, empresa } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="hero blueprint on-dark" id="inicio">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="mono hero__eyebrow">
+        <span class="dot" aria-hidden="true"></span>
+        Fábrica y venta de aberturas · Rosario
+      </p>
+
+      <h1 class="hero__h1">
+        La abertura que necesitás,<br />
+        <em>en la medida exacta.</em>
+      </h1>
+
+      <p class="lead hero__lead">
+        Ventanas, puertas, rejas, mosquiteros y persianas. Cientos de medidas
+        estándar en catálogo o fabricación íntegra a tu medida, con opción de
+        colocación. Y del otro lado, alguien que te atiende y te explica.
+      </p>
+
+      <div class="hero__acts">
+        <a class="btn btn--light" href="#cotizador">
+          Cotizar mis aberturas
+          <Icon name="arrow" class="btn__ico" />
+        </a>
+        <a
+          class="btn btn--ghost-light"
+          href={cta.asesoramiento}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="wa" class="btn__ico" />
+          Consultar por WhatsApp
+        </a>
+      </div>
+
+      <ul class="hero__facts">
+        <li><Icon name="ruler" class="i" />Estándar y a medida</li>
+        <li><Icon name="tools" class="i" />Colocación</li>
+        <li><Icon name="store" class="i" />Local en Bv. 27 de Febrero 3905</li>
+      </ul>
+    </div>
+
+    <!-- Placa técnica: producto real del catálogo, presentado como una lámina de plano -->
+    <figure class="plate">
+      <div class="plate__frame">
+        <span class="plate__tag mono">Corrediza · línea Herrero</span>
+        <picture>
+          <source srcset={`${base}/img/cat-ventanas-corredizas.avif`} type="image/avif" />
+          <source srcset={`${base}/img/cat-ventanas-corredizas.webp`} type="image/webp" />
+          <img
+            src={`${base}/img/cat-ventanas-corredizas.jpg`}
+            width="800"
+            height="600"
+            alt="Ventana corrediza de aluminio blanco con vidrio incluido, del catálogo de Aberturas Zeta"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <svg class="plate__dims" viewBox="0 0 400 300" aria-hidden="true">
+          <g stroke="#0a6591" stroke-width="1" fill="none">
+            <path d="M36 262h328" />
+            <path d="M36 256v12M364 256v12" />
+            <path d="M22 44v218" />
+            <path d="M16 44h12M16 262h12" />
+          </g>
+          <rect x="168" y="250" width="64" height="24" fill="#fff" />
+          <text x="200" y="266" class="dim" text-anchor="middle">ancho</text>
+          <rect x="4" y="140" width="36" height="24" fill="#fff" />
+          <text x="22" y="156" class="dim" text-anchor="middle">alto</text>
+        </svg>
+      </div>
+      <figcaption class="plate__cap">
+        <span class="mono">Producto real del catálogo</span>
+        <span>Se retira armada y con vidrio colocado.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <a class="hero__scroll mono" href="#caminos">
+    Ver cómo empezar <Icon name="chev" class="i" />
+  </a>
+</section>
+
+<style>
+  .hero {
+    background: var(--ink);
+    color: var(--mist);
+    padding-block: clamp(3.25rem, 1.5rem + 7vw, 6.5rem) clamp(3rem, 1rem + 6vw, 5.5rem);
+    overflow: hidden;
+  }
+  .hero__in {
+    display: grid;
+    gap: clamp(2.75rem, 1rem + 6vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #6fbde8;
+    margin-bottom: clamp(1.35rem, 0.8rem + 1.6vw, 2rem);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--zeta);
+    box-shadow: 0 0 0 4px rgba(19, 145, 209, 0.18);
+  }
+
+  .hero__h1 {
+    font-size: var(--t-hero);
+    font-weight: 700;
+    letter-spacing: -0.042em;
+    line-height: 0.96;
+    color: #fff;
+  }
+  .hero__h1 em {
+    font-style: normal;
+    color: #7cc6ec;
+  }
+
+  .hero__lead {
+    margin-top: clamp(1.35rem, 0.9rem + 1.4vw, 1.85rem);
+    max-width: 48ch;
+  }
+
+  .hero__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(1.9rem, 1.2rem + 2vw, 2.5rem);
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin-top: clamp(2rem, 1.3rem + 2.2vw, 2.75rem);
+    padding-top: clamp(1.5rem, 1rem + 1.6vw, 2rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.88rem;
+    color: #b6c1c7;
+  }
+  .hero__facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hero__facts :global(.i) {
+    width: 17px;
+    height: 17px;
+    color: var(--zeta);
+    flex: none;
+  }
+
+  /* --- lámina --- */
+  .plate {
+    position: relative;
+  }
+  .plate__frame {
+    position: relative;
+    background: #fff;
+    border-radius: var(--r-lg);
+    padding: clamp(0.8rem, 0.4rem + 1.4vw, 1.4rem);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  }
+  .plate__frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+  .plate__tag {
+    position: absolute;
+    top: 0;
+    left: clamp(0.8rem, 0.4rem + 1.4vw, 1.4rem);
+    transform: translateY(-50%);
+    background: var(--zeta-deep);
+    color: #fff;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    z-index: 2;
+  }
+  .plate__dims {
+    position: absolute;
+    inset: clamp(0.8rem, 0.4rem + 1.4vw, 1.4rem);
+    width: auto;
+    height: auto;
+    pointer-events: none;
+  }
+  .plate__dims .dim {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    fill: #0a6591;
+    letter-spacing: 0.08em;
+  }
+  .plate__cap {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 1.1rem;
+    font-size: 0.85rem;
+    color: #96a2a9;
+  }
+  .plate__cap .mono {
+    color: #6fbde8;
+    font-size: 0.62rem;
+  }
+
+  .hero__scroll {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    width: max-content;
+    margin: clamp(2.5rem, 1rem + 4vw, 4rem) auto 0;
+    color: #8b979e;
+    text-decoration: none;
+    font-size: 0.65rem;
+  }
+  .hero__scroll:hover {
+    color: #fff;
+  }
+  .hero__scroll :global(.i) {
+    width: 15px;
+    height: 15px;
+    animation: bob 2.4s var(--ease) infinite;
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero__in {
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+    .hero__scroll {
+      display: flex;
+    }
+  }
+  @media (min-width: 1180px) {
+    .hero__in {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 5.5rem;
+    }
+  }
+</style>

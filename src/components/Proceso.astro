@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import { proceso, cta } from '../data/site.js';
+---
+
+<section class="section proceso" id="proceso">
+  <div class="wrap">
+    <div class="sec-head sec-head--wide reveal">
+      <p class="mono sec-head__eyebrow">Cómo trabajamos</p>
+      <h2>De la consulta a la abertura colocada, sin vueltas.</h2>
+      <p class="lead">
+        Cuatro pasos. En el primero alcanza con que sepas qué querés resolver;
+        el resto lo vamos completando juntos.
+      </p>
+    </div>
+
+    <ol class="pasos">
+      {proceso.map((p, i) => (
+        <li class="paso reveal" style={`--d:${i * 70}ms`}>
+          <span class="mono paso__n">{p.n}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="proceso__cta reveal">
+      <p>
+        <strong>Ya sabés qué necesitás.</strong> El paso 01 son dos datos: qué
+        producto y qué medida.
+      </p>
+      <div class="proceso__btns">
+        <a class="btn" href="#cotizador">Empezar el paso 01</a>
+        <a class="btn btn--ghost" href={cta.colocacion} target="_blank" rel="noopener">
+          <Icon name="wa" class="btn__ico" />
+          Consultar por colocación
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proceso {
+    background: var(--bone);
+    border-block: 1px solid var(--line);
+  }
+  .pasos {
+    display: grid;
+    gap: clamp(1.5rem, 0.5rem + 2.6vw, 2.5rem);
+    counter-reset: paso;
+  }
+  .paso {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-top: 1.35rem;
+    border-top: 2px solid var(--ink);
+    position: relative;
+  }
+  .paso__n {
+    color: var(--zeta-deep);
+  }
+  .paso h3 {
+    font-size: var(--t-h4);
+    line-height: 1.28;
+    letter-spacing: -0.022em;
+  }
+  .paso p {
+    font-size: 0.93rem;
+    color: var(--steel);
+  }
+
+  .proceso__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 1.4rem + 3vw, 4rem);
+    padding: clamp(1.4rem, 0.9rem + 1.8vw, 2.25rem);
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+  }
+  .proceso__cta p {
+    font-size: var(--t-h4);
+    color: var(--steel);
+    max-width: 38ch;
+  }
+  .proceso__cta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .proceso__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 640px) {
+    .pasos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .pasos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Caminos from '../components/Caminos.astro';
+import Catalogo from '../components/Catalogo.astro';
+import AMedida from '../components/AMedida.astro';
+import Cotizador from '../components/Cotizador.astro';
+import Proceso from '../components/Proceso.astro';
+import Galeria from '../components/Galeria.astro';
+import Confianza from '../components/Confianza.astro';
+import Faq from '../components/Faq.astro';
+import Contacto from '../components/Contacto.astro';
+import StickyCta from '../components/StickyCta.astro';
+---
+
+<Base>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Caminos />
+    <Catalogo />
+    <AMedida />
+    <Cotizador />
+    <Proceso />
+    <Galeria />
+    <Confianza />
+    <Faq />
+    <Contacto />
+  </main>
+  <StickyCta />
+</Base>
+
+<script>
+  // Revelado suave al entrar en pantalla. Se respeta prefers-reduced-motion
+  // desde CSS; acá solo se agrega la clase.
+  const els = [...document.querySelectorAll('.reveal')];
+  const show = (el: Element) => el.classList.add('is-in');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !els.length) {
+    els.forEach(show);
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            show(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+    );
+    els.forEach((el) => io.observe(el));
+
+    // Red de seguridad: en scrolls muy rápidos (o al restaurar una posición
+    // guardada) el observer puede no llegar a disparar. Nada puede quedar
+    // invisible, así que se fuerza todo lo que ya pasó por pantalla.
+    let t: number;
+    const rescatar = () => {
+      const limite = window.innerHeight * 1.15;
+      els.forEach((el) => {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < limite) {
+          show(el);
+          io.unobserve(el);
+        }
+      });
+    };
+    const programar = () => {
+      clearTimeout(t);
+      t = window.setTimeout(rescatar, 150);
+    };
+    window.addEventListener('scroll', programar, { passive: true });
+    window.addEventListener('resize', programar, { passive: true });
+    window.addEventListener('load', rescatar);
+    setTimeout(rescatar, 1200);
+  }
+</script>

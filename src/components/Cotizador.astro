@@ -1,0 +1,724 @@
+---
+import Icon from './Icon.astro';
+import { tiposCotizador, empresa } from '../data/site.js';
+---
+
+<section class="section cotizador" id="cotizador">
+  <div class="wrap">
+    <div class="sec-head sec-head--wide reveal">
+      <p class="mono sec-head__eyebrow">Cotizador</p>
+      <h2>Armá tu consulta en un minuto y mandala por WhatsApp.</h2>
+      <p class="lead">
+        Cargá lo que necesitás y el formulario arma solo un mensaje ordenado, con
+        todos los datos que hacen falta para cotizar. Lo revisás antes de enviarlo.
+      </p>
+    </div>
+
+    <div class="cot" data-cot>
+      <!-- Vista previa técnica -->
+      <div class="cot__aside">
+        <div class="cot__preview">
+          <div class="cot__preview-head">
+            <span class="mono">Vista previa</span>
+            <span class="mono" data-preview-label>Ventana corrediza</span>
+          </div>
+          <div class="cot__canvas" data-preview role="img" aria-label="Esquema técnico de la abertura según los datos cargados"></div>
+          <p class="cot__disclaimer">
+            Esquema orientativo generado con tus datos. No es un plano de
+            fabricación ni un render del producto final.
+          </p>
+        </div>
+
+        <details class="cot__msg">
+          <summary>
+            <span>Ver el mensaje que se va a enviar</span>
+            <Icon name="chev" class="i" />
+          </summary>
+          <pre data-msg-preview>Completá el formulario para ver el mensaje.</pre>
+        </details>
+      </div>
+
+      <!-- Formulario -->
+      <form class="cot__form" data-form novalidate>
+        <p class="cot__req mono">Los campos con <span aria-hidden="true">*</span> son obligatorios</p>
+
+        <fieldset>
+          <legend><span class="mono">01</span> Qué necesitás</legend>
+
+          <div class="f">
+            <label for="tipo">Tipo de abertura <abbr title="obligatorio">*</abbr></label>
+            <select id="tipo" name="tipo" required aria-required="true" aria-describedby="err-tipo">
+              {tiposCotizador.map((t) => (
+                <option value={t.v} data-preview={t.preview} data-w={t.w} data-h={t.h}>{t.v}</option>
+              ))}
+            </select>
+            <p class="err" id="err-tipo" data-err="tipo" hidden></p>
+          </div>
+
+          <div class="f-row">
+            <div class="f">
+              <label for="ancho">Ancho aprox. (cm)</label>
+              <input id="ancho" name="ancho" type="number" inputmode="numeric" min="10" max="600" step="1" value="120" />
+            </div>
+            <div class="f">
+              <label for="alto">Alto aprox. (cm)</label>
+              <input id="alto" name="alto" type="number" inputmode="numeric" min="10" max="600" step="1" value="60" />
+            </div>
+            <div class="f">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" />
+            </div>
+          </div>
+          <p class="hint">
+            Si todavía no medís con precisión, dejá una aproximación: lo ajustamos
+            en la consulta. <a href="#a-medida">Cómo tomar la medida</a>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="mono">02</span> Terminación</legend>
+
+          <div class="f-row f-row--2">
+            <div class="f">
+              <label for="color">Color</label>
+              <select id="color" name="color">
+                <option>Blanco</option>
+                <option>Negro</option>
+                <option>Aluminio en color (a consultar)</option>
+                <option>Todavía no lo definí</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="vidrio">Vidrio</label>
+              <select id="vidrio" name="vidrio">
+                <option>Transparente</option>
+                <option>Difuso</option>
+                <option>Especial (a consultar)</option>
+                <option>Sin vidrio / no corresponde</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="f-check">
+            <legend class="f-check__legend">¿Querés sumar algo?</legend>
+            <label><input type="checkbox" name="extra" value="Mosquitero" /><span>Mosquitero</span></label>
+            <label><input type="checkbox" name="extra" value="Reja" /><span>Reja</span></label>
+            <label><input type="checkbox" name="extra" value="Persiana PVC" /><span>Persiana PVC</span></label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="mono">03</span> Colocación y zona</legend>
+
+          <div class="f-row f-row--2">
+            <div class="f">
+              <label for="colocacion">¿Necesitás colocación?</label>
+              <select id="colocacion" name="colocacion">
+                <option>Sí, quiero cotizar la colocación</option>
+                <option>No, la coloco por mi cuenta</option>
+                <option>Todavía no lo sé</option>
+              </select>
+            </div>
+            <div class="f">
+              <label for="zona">Localidad o zona</label>
+              <input id="zona" name="zona" type="text" autocomplete="address-level2" placeholder="Ej.: Rosario, barrio Echesortu" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="mono">04</span> Tus datos</legend>
+
+          <div class="f-row f-row--2">
+            <div class="f">
+              <label for="nombre">Nombre <abbr title="obligatorio">*</abbr></label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" required aria-required="true" aria-describedby="err-nombre" />
+              <p class="err" id="err-nombre" data-err="nombre" hidden></p>
+            </div>
+            <div class="f">
+              <label for="telefono">Teléfono <abbr title="obligatorio">*</abbr></label>
+              <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="341 555 5555" required aria-required="true" aria-describedby="err-telefono" />
+              <p class="err" id="err-telefono" data-err="telefono" hidden></p>
+            </div>
+          </div>
+
+          <div class="f">
+            <label for="comentarios">Comentarios (opcional)</label>
+            <textarea id="comentarios" name="comentarios" rows="3" placeholder="Contanos dónde va la abertura, si reemplaza una existente, plazos, o cualquier detalle que ayude."></textarea>
+          </div>
+        </fieldset>
+
+        <div class="cot__submit">
+          <button class="btn btn--block" type="submit">
+            <Icon name="wa" class="btn__ico" />
+            Enviar mi consulta por WhatsApp
+          </button>
+          <p class="cot__privacy">
+            Cuando se abra el chat podés sumar una foto del vano: ayuda mucho a
+            cotizar. No guardamos ni enviamos tus datos a ningún servidor —
+            el formulario arma el mensaje y lo abre en tu WhatsApp para que lo
+            envíes vos. También podés llamar al
+            <a href={empresa.telefonoLink}>{empresa.telefono}</a>.
+          </p>
+          <p class="err err--form" data-err-form role="alert" hidden></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cotizador {
+    background: var(--paper);
+  }
+  .cot {
+    display: grid;
+    gap: clamp(1.75rem, 0.6rem + 3.4vw, 3rem);
+    align-items: start;
+  }
+
+  /* --- panel de vista previa --- */
+  .cot__aside {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .cot__preview {
+    background: var(--ink);
+    border-radius: var(--r-lg);
+    padding: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+  }
+  .cot__preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: #7d8a91;
+    font-size: 0.6rem;
+  }
+  .cot__preview-head [data-preview-label] {
+    color: #7cc6ec;
+    text-align: right;
+    letter-spacing: 0.08em;
+  }
+  .cot__canvas :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .cot__disclaimer {
+    margin-top: 0.6rem;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: #7d8a91;
+  }
+
+  .cot__msg {
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--bone);
+  }
+  .cot__msg summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+    color: var(--graphite);
+  }
+  .cot__msg summary::-webkit-details-marker {
+    display: none;
+  }
+  .cot__msg summary :global(.i) {
+    width: 16px;
+    height: 16px;
+    color: var(--zeta-deep);
+    transition: transform 0.24s var(--ease);
+    flex: none;
+  }
+  .cot__msg[open] summary :global(.i) {
+    transform: rotate(180deg);
+  }
+  .cot__msg pre {
+    margin: 0;
+    padding: 0 1.1rem 1.1rem;
+    font-family: var(--f-mono);
+    font-size: 0.74rem;
+    line-height: 1.65;
+    color: var(--steel);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* --- formulario --- */
+  .cot__form {
+    display: grid;
+    gap: clamp(1.5rem, 0.9rem + 1.6vw, 2.25rem);
+    padding: clamp(1.35rem, 0.7rem + 2.2vw, 2.5rem);
+    background: var(--bone);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+  }
+  .cot__req {
+    color: var(--steel-2);
+    font-size: 0.62rem;
+  }
+  .cot__form fieldset {
+    border: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .cot__form > fieldset > legend {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0 0 0.75rem;
+    margin-bottom: 0.3rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .cot__form > fieldset > legend .mono {
+    color: var(--zeta-deep);
+    font-size: 0.62rem;
+  }
+
+  .f {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .f label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--graphite);
+  }
+  .f abbr {
+    color: var(--zeta-deep);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .f input,
+  .f select,
+  .f textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--field);
+    border-radius: var(--r);
+    font-size: 0.95rem;
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .f textarea {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  .f select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #5b686f 50%),
+      linear-gradient(135deg, #5b686f 50%, transparent 50%);
+    background-position: calc(100% - 19px) 21px, calc(100% - 13px) 21px;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+  .f input:hover,
+  .f select:hover,
+  .f textarea:hover {
+    border-color: #6f6b5f;
+  }
+  .f input:focus,
+  .f select:focus,
+  .f textarea:focus {
+    outline: none;
+    border-color: var(--zeta-deep);
+    box-shadow: 0 0 0 3px rgba(10, 101, 145, 0.16);
+  }
+  .f input[aria-invalid='true'],
+  .f select[aria-invalid='true'] {
+    border-color: #b4342c;
+    box-shadow: 0 0 0 3px rgba(180, 52, 44, 0.13);
+  }
+  .f input::placeholder,
+  .f textarea::placeholder {
+    color: #7a7568;
+  }
+
+  .f-row {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: 1fr;
+  }
+  .hint {
+    font-size: 0.82rem;
+    color: var(--steel);
+  }
+  .hint a {
+    color: var(--zeta-deep);
+    text-underline-offset: 3px;
+  }
+
+  .f-check {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+  }
+  .f-check__legend {
+    width: 100%;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--graphite);
+    margin-bottom: 0.15rem;
+    padding: 0;
+  }
+  .f-check label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
+    background: var(--paper);
+    border: 1px solid var(--field);
+    border-radius: var(--r);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .f-check label:hover {
+    border-color: #6f6b5f;
+  }
+  .f-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--zeta-deep);
+    cursor: pointer;
+  }
+  .f-check label:has(input:checked) {
+    border-color: var(--zeta-deep);
+    background: var(--zeta-tint);
+  }
+  .f-check label:has(input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .err {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #a32f27;
+  }
+  .err--form {
+    margin-top: 0.75rem;
+  }
+
+  .cot__submit {
+    display: grid;
+    gap: 0.85rem;
+    padding-top: 0.25rem;
+  }
+  .cot__privacy {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--steel);
+  }
+  .cot__privacy a {
+    color: var(--zeta-deep);
+    font-weight: 500;
+  }
+
+  @media (min-width: 560px) {
+    .f-row {
+      grid-template-columns: 1fr 1fr 0.7fr;
+    }
+    .f-row--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .cot {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2rem, 0.5rem + 3vw, 3.5rem);
+    }
+    .cot__aside {
+      position: sticky;
+      top: 104px;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-cot]');
+  if (root) {
+    const form = root.querySelector('[data-form]') as HTMLFormElement;
+    const canvas = root.querySelector('[data-preview]') as HTMLElement;
+    const label = root.querySelector('[data-preview-label]') as HTMLElement;
+    const msgPreview = root.querySelector('[data-msg-preview]') as HTMLElement;
+    const formErr = root.querySelector('[data-err-form]') as HTMLElement;
+    const WA = '5493415493327';
+
+    const COLORS: Record<string, string> = {
+      Blanco: '#f2f3f4',
+      Negro: '#23282b',
+      'Aluminio en color (a consultar)': '#8d99a1',
+      'Todavía no lo definí': '#c3cace',
+    };
+    const GLASS: Record<string, string> = {
+      Transparente: 'rgba(124,198,236,.20)',
+      Difuso: 'rgba(174,196,206,.42)',
+      'Especial (a consultar)': 'rgba(124,198,236,.32)',
+      'Sin vidrio / no corresponde': 'rgba(255,255,255,.05)',
+    };
+
+    const val = (n: string) =>
+      ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+    const num = (n: string, fb: number) => {
+      const v = parseInt(val(n), 10);
+      return Number.isFinite(v) && v > 0 ? v : fb;
+    };
+    const extras = () =>
+      [...form.querySelectorAll<HTMLInputElement>('input[name="extra"]:checked')].map(
+        (c) => c.value
+      );
+    const previewKind = () => {
+      const sel = form.elements.namedItem('tipo') as HTMLSelectElement;
+      return sel.selectedOptions[0]?.dataset.preview || 'corrediza';
+    };
+
+    /* ---------- vista previa (dibujo técnico generado) ---------- */
+    function draw() {
+      const w = Math.min(num('ancho', 120), 600);
+      const h = Math.min(num('alto', 60), 600);
+      const kind = previewKind();
+      const frame = COLORS[val('color')] || '#f2f3f4';
+      const glass = GLASS[val('vidrio')] || 'rgba(124,198,236,.20)';
+      const ex = extras();
+
+      // Encuadre: la abertura se escala para entrar siempre en la caja de dibujo.
+      const BX = 66, BY = 26, BW = 300, BH = 236;
+      const k = Math.min(BW / w, BH / h);
+      const dw = Math.max(28, w * k);
+      const dh = Math.max(28, h * k);
+      const x = BX + (BW - dw) / 2;
+      const y = BY + (BH - dh) / 2;
+      const t = Math.max(4, Math.min(9, dw * 0.035)); // espesor del marco
+
+      const ix = x + t, iy = y + t, iw = dw - t * 2, ih = dh - t * 2;
+      let inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${glass}"/>`;
+
+      if (kind === 'corrediza' || kind === 'mosquitero') {
+        inner += `<rect x="${ix + iw / 2 - t / 2}" y="${iy}" width="${t}" height="${ih}" fill="${frame}"/>`;
+        inner += `<path d="M${ix + iw * 0.28} ${iy + ih / 2}h${iw * 0.16}" stroke="#7cc6ec" stroke-width="1.2" opacity=".8"/>`;
+        inner += `<path d="M${ix + iw * 0.44} ${iy + ih / 2 - 4}l4 4-4 4" fill="none" stroke="#7cc6ec" stroke-width="1.2" opacity=".8"/>`;
+      }
+      if (kind === 'mosquitero') {
+        inner += `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#mesh)"/>`;
+      }
+      if (kind === 'puerta-ciega') {
+        inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${frame}" stroke="rgba(0,0,0,.18)"/>`;
+        inner += `<rect x="${ix + iw * 0.12}" y="${iy + ih * 0.08}" width="${iw * 0.76}" height="${ih * 0.36}" fill="none" stroke="rgba(0,0,0,.16)"/>`;
+        inner += `<rect x="${ix + iw * 0.12}" y="${iy + ih * 0.52}" width="${iw * 0.76}" height="${ih * 0.4}" fill="none" stroke="rgba(0,0,0,.16)"/>`;
+        inner += `<circle cx="${ix + iw - 9}" cy="${iy + ih / 2}" r="2.6" fill="#7cc6ec"/>`;
+      }
+      if (kind === 'puerta-vidrio') {
+        inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${frame}"/>`;
+        inner += `<rect x="${ix + iw * 0.14}" y="${iy + ih * 0.07}" width="${iw * 0.72}" height="${ih * 0.4}" fill="${glass}" stroke="rgba(0,0,0,.14)"/>`;
+        for (let c = 1; c < 3; c++) {
+          inner += `<line x1="${ix + iw * 0.14 + (iw * 0.72 * c) / 3}" y1="${iy + ih * 0.07}" x2="${ix + iw * 0.14 + (iw * 0.72 * c) / 3}" y2="${iy + ih * 0.47}" stroke="${frame}" stroke-width="2.5"/>`;
+        }
+        inner += `<circle cx="${ix + iw - 9}" cy="${iy + ih / 2}" r="2.6" fill="#7cc6ec"/>`;
+      }
+      if (kind === 'reja' || kind === 'reja-puerta') {
+        inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="rgba(255,255,255,.04)"/>`;
+        const bars = Math.max(3, Math.round(iw / 22));
+        for (let b = 1; b < bars; b++) {
+          inner += `<line x1="${ix + (iw * b) / bars}" y1="${iy}" x2="${ix + (iw * b) / bars}" y2="${iy + ih}" stroke="${frame}" stroke-width="2.4"/>`;
+        }
+        const rows = kind === 'reja-puerta' ? 3 : 2;
+        for (let r = 1; r < rows; r++) {
+          inner += `<line x1="${ix}" y1="${iy + (ih * r) / rows}" x2="${ix + iw}" y2="${iy + (ih * r) / rows}" stroke="${frame}" stroke-width="2.4"/>`;
+        }
+      }
+      if (kind === 'persiana') {
+        inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${frame}"/>`;
+        const slats = Math.max(4, Math.round(ih / 12));
+        for (let s = 1; s < slats; s++) {
+          inner += `<line x1="${ix}" y1="${iy + (ih * s) / slats}" x2="${ix + iw}" y2="${iy + (ih * s) / slats}" stroke="rgba(0,0,0,.22)" stroke-width="1"/>`;
+        }
+      }
+      if (kind === 'aireador') {
+        inner = `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="${glass}"/>`;
+        for (let s = 0; s < 3; s++) {
+          inner += `<rect x="${ix + 3}" y="${iy + 4 + (ih / 3) * s}" width="${iw - 6}" height="${Math.max(3, ih / 3 - 8)}" fill="${frame}" stroke="rgba(0,0,0,.2)"/>`;
+        }
+      }
+      if (kind === 'raja') {
+        inner += `<line x1="${ix + iw / 2}" y1="${iy}" x2="${ix + iw / 2}" y2="${iy + ih}" stroke="${frame}" stroke-width="2"/>`;
+      }
+
+      // Accesorios superpuestos
+      let overlay = '';
+      if (ex.includes('Reja') && kind !== 'reja' && kind !== 'reja-puerta') {
+        const bars = Math.max(3, Math.round(iw / 24));
+        for (let b = 1; b < bars; b++) {
+          overlay += `<line x1="${ix + (iw * b) / bars}" y1="${iy}" x2="${ix + (iw * b) / bars}" y2="${iy + ih}" stroke="#3a4247" stroke-width="2"/>`;
+        }
+      }
+      if (ex.includes('Mosquitero') && kind !== 'mosquitero') {
+        overlay += `<rect x="${ix}" y="${iy}" width="${iw / 2}" height="${ih}" fill="url(#mesh)"/>`;
+      }
+      if (ex.includes('Persiana PVC') && kind !== 'persiana') {
+        overlay += `<rect x="${x}" y="${y - 13}" width="${dw}" height="11" fill="${frame}" stroke="rgba(0,0,0,.2)"/>`;
+        overlay += `<text x="${x + dw / 2}" y="${y - 5}" class="mini" text-anchor="middle">persiana</text>`;
+      }
+
+      canvas.innerHTML = `<svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M4 0H0v4" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".6"/>
+          </pattern>
+        </defs>
+        <style>
+          .dim{font-family:'Plex Mono',monospace;font-size:11px;fill:#7cc6ec;letter-spacing:.05em}
+          .mini{font-family:'Plex Mono',monospace;font-size:8px;fill:#9aa6ad;letter-spacing:.08em}
+        </style>
+        <rect x="${x}" y="${y}" width="${dw}" height="${dh}" fill="${frame}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+        ${inner}
+        ${overlay}
+        <g stroke="#7cc6ec" stroke-width="1" fill="none" opacity=".85">
+          <path d="M${x} 284h${dw}"/><path d="M${x} 278v12M${x + dw} 278v12"/>
+          <path d="M44 ${y}v${dh}"/><path d="M38 ${y}h12M38 ${y + dh}h12"/>
+        </g>
+        <rect x="${x + dw / 2 - 32}" y="272" width="64" height="24" fill="#0e1215"/>
+        <text x="${x + dw / 2}" y="288" class="dim" text-anchor="middle">${w} cm</text>
+        <rect x="26" y="${y + dh / 2 - 12}" width="36" height="24" fill="#0e1215"/>
+        <text x="44" y="${y + dh / 2 + 4}" class="dim" text-anchor="middle">${h}</text>
+      </svg>`;
+
+      label.textContent = val('tipo');
+      msgPreview.textContent = buildMsg(true);
+    }
+
+    /* ---------- mensaje de WhatsApp ---------- */
+    function buildMsg(preview = false) {
+      const ex = extras();
+      const L = [
+        'Hola Aberturas Zeta, quiero pedir un presupuesto.',
+        '',
+        `• Producto: ${val('tipo')}`,
+        `• Medida aprox.: ${num('ancho', 0)} x ${num('alto', 0)} cm (ancho x alto)`,
+        `• Cantidad: ${num('cantidad', 1)}`,
+        `• Color: ${val('color')}`,
+        `• Vidrio: ${val('vidrio')}`,
+      ];
+      if (ex.length) L.push(`• Sumar: ${ex.join(', ')}`);
+      L.push(`• Colocación: ${val('colocacion')}`);
+      if (val('zona')) L.push(`• Zona: ${val('zona')}`);
+      L.push('');
+      L.push(`Nombre: ${val('nombre') || (preview ? '—' : '')}`);
+      L.push(`Teléfono: ${val('telefono') || (preview ? '—' : '')}`);
+      if (val('comentarios')) L.push(`Comentarios: ${val('comentarios')}`);
+      L.push('');
+      L.push('(Consulta enviada desde el sitio web)');
+      return L.join('\n');
+    }
+
+    /* ---------- validación ---------- */
+    const MSG: Record<string, string> = {
+      tipo: 'Elegí un tipo de abertura.',
+      nombre: 'Decinos cómo te llamás.',
+      telefono: 'Necesitamos un teléfono para responderte.',
+    };
+    function check(name: string, silent = false) {
+      const el = form.elements.namedItem(name) as HTMLInputElement;
+      const box = form.querySelector(`[data-err="${name}"]`) as HTMLElement;
+      let ok = el.value.trim().length > 0;
+      if (name === 'telefono') ok = el.value.replace(/\D/g, '').length >= 8;
+      if (!silent) {
+        el.setAttribute('aria-invalid', String(!ok));
+        box.hidden = ok;
+        box.textContent = ok
+          ? ''
+          : name === 'telefono' && el.value.trim()
+            ? 'Revisá el teléfono: faltan dígitos.'
+            : MSG[name];
+      }
+      return ok;
+    }
+
+    ['nombre', 'telefono', 'tipo'].forEach((n) => {
+      const el = form.elements.namedItem(n) as HTMLElement;
+      el.addEventListener('blur', () => check(n));
+      el.addEventListener('input', () => {
+        if ((form.querySelector(`[data-err="${n}"]`) as HTMLElement).hidden === false) check(n);
+      });
+    });
+
+    /* ---------- medidas de arranque por tipo ---------- */
+    // Solo se autocompletan mientras el usuario no haya tocado las medidas.
+    let medidasTocadas = false;
+    const anchoEl = form.elements.namedItem('ancho') as HTMLInputElement;
+    const altoEl = form.elements.namedItem('alto') as HTMLInputElement;
+    const tipoEl = form.elements.namedItem('tipo') as HTMLSelectElement;
+    [anchoEl, altoEl].forEach((el) =>
+      el.addEventListener('input', () => {
+        medidasTocadas = true;
+      })
+    );
+    function aplicarMedidasDeTipo(forzar = false) {
+      const o = tipoEl.selectedOptions[0];
+      if (!o?.dataset.w) return;
+      if (medidasTocadas && !forzar) return;
+      anchoEl.value = o.dataset.w;
+      altoEl.value = o.dataset.h || '';
+    }
+    tipoEl.addEventListener('change', () => aplicarMedidasDeTipo());
+
+    /* ---------- entrada desde el catálogo ---------- */
+    // "Cargar medidas" en una tarjeta preselecciona ese producto y deja el foco
+    // en el ancho, que es el dato que falta.
+    document.querySelectorAll<HTMLAnchorElement>('[data-cot-tipo]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const t = a.dataset.cotTipo;
+        if (!t) return;
+        tipoEl.value = t;
+        medidasTocadas = false;
+        aplicarMedidasDeTipo(true);
+        draw();
+        setTimeout(() => {
+          anchoEl.focus({ preventScroll: true });
+          anchoEl.select();
+        }, 550);
+      });
+    });
+
+    form.addEventListener('input', draw);
+    form.addEventListener('change', draw);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = ['tipo', 'nombre', 'telefono'].filter((n) => !check(n));
+      if (bad.length) {
+        formErr.hidden = false;
+        formErr.textContent = 'Falta completar algunos datos para poder enviar la consulta.';
+        (form.elements.namedItem(bad[0]) as HTMLElement).focus();
+        return;
+      }
+      formErr.hidden = true;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener');
+    });
+
+    draw();
+  }
+</script>

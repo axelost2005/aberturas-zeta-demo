@@ -1,0 +1,275 @@
+---
+import Icon from './Icon.astro';
+import { cta } from '../data/site.js';
+
+const opciones = [
+  {
+    k: 'Línea',
+    t: 'Herrero, Modena, A30, A40 y el resto',
+    d: 'Trabajamos las líneas estándar del mercado y también las líneas superiores. La elección cambia el espesor del perfil, el tipo de cierre y el vidrio que admite.',
+  },
+  {
+    k: 'Color',
+    t: 'Blanco, negro y aluminio en color',
+    d: 'El blanco es lo habitual en corredizas, mosquiteros y puertas. En chapa hay blanco y negro. Para otros colores de aluminio se cotiza el trabajo puntual.',
+  },
+  {
+    k: 'Vidrio',
+    t: 'Transparente, difuso o especiales',
+    d: 'El difuso es el que se usa en baños y aireadores; el transparente, en ventanas y rajas. Para vidrios especiales lo definimos según el proyecto.',
+  },
+];
+
+const datos = [
+  { t: 'Ancho y alto del vano', d: 'En centímetros, ancho primero. Ej.: 120 × 60.' },
+  { t: 'Cantidad', d: 'Cuántas unidades de esa misma medida necesitás.' },
+  { t: 'Color y vidrio', d: 'Si todavía no lo definiste, lo vemos juntos.' },
+  { t: 'Si querés colocación', d: 'Se cotiza aparte del producto.' },
+  { t: 'Tu zona', d: 'Para saber si retirás o coordinamos el envío.' },
+];
+---
+
+<section class="section amedida blueprint on-dark" id="a-medida">
+  <div class="wrap">
+    <div class="sec-head sec-head--wide reveal">
+      <p class="mono sec-head__eyebrow">Fabricación a medida</p>
+      <h2>Si el vano no entra en ninguna medida de catálogo, se fabrica.</h2>
+      <p class="lead">
+        Aberturas hechas para un vano puntual, con la línea, el color y el vidrio
+        que le sirven a ese ambiente. No hace falta que sepas de perfiles:
+        alcanza con que nos cuentes dónde va.
+      </p>
+    </div>
+
+    <ul class="opts">
+      {opciones.map((o, i) => (
+        <li class="opt reveal" style={`--d:${i * 80}ms`}>
+          <span class="mono opt__k">{o.k}</span>
+          <h3>{o.t}</h3>
+          <p>{o.d}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="medir reveal">
+      <div class="medir__copy">
+        <p class="mono medir__eyebrow">Cómo tomar la medida</p>
+        <h3>Dos números y una foto. Con eso arrancamos.</h3>
+        <p>
+          Medí el <strong>vano</strong>: el hueco de la pared, no la abertura vieja.
+          Tomá el ancho y el alto en centímetros y, si podés, medí en dos puntos
+          distintos, porque las paredes rara vez son perfectas. Si los números no
+          coinciden, pasanos los dos y lo resolvemos nosotros.
+        </p>
+        <ol class="medir__steps">
+          <li>
+            <span class="mono">A</span>
+            <div>
+              <strong>Ancho del vano</strong>
+              <span>De lado a lado del hueco, en la parte más angosta.</span>
+            </div>
+          </li>
+          <li>
+            <span class="mono">B</span>
+            <div>
+              <strong>Alto del vano</strong>
+              <span>Del piso o del antepecho hasta el dintel.</span>
+            </div>
+          </li>
+          <li>
+            <span class="mono">C</span>
+            <div>
+              <strong>Mano de apertura</strong>
+              <span>Solo en puertas: parado desde afuera, ¿hacia qué lado abre?</span>
+            </div>
+          </li>
+        </ol>
+        <div class="medir__acts">
+          <a class="btn btn--light" href="#cotizador">Cargar mis medidas</a>
+          <a class="btn btn--ghost-light" href={cta.medidas} target="_blank" rel="noopener">
+            <Icon name="wa" class="btn__ico" />
+            No estoy seguro, prefiero consultar
+          </a>
+        </div>
+      </div>
+
+      <!-- Diagrama de cotas: dibujo técnico, no fotografía -->
+      <figure class="medir__fig">
+        <svg viewBox="0 0 420 400" role="img" aria-labelledby="medir-t medir-d">
+          <title id="medir-t">Diagrama de cómo medir un vano</title>
+          <desc id="medir-d">
+            El ancho (A) se mide de lado a lado del hueco de la pared y el alto (B)
+            desde el antepecho hasta el dintel. En puertas se indica además hacia
+            qué lado abre (C).
+          </desc>
+          <defs>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(255,255,255,.16)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <!-- pared -->
+          <rect x="30" y="40" width="360" height="320" fill="url(#hatch)" stroke="rgba(255,255,255,.28)" />
+          <!-- vano -->
+          <rect x="96" y="106" width="228" height="188" fill="#0e1215" stroke="#7cc6ec" stroke-width="2" />
+          <!-- hoja indicativa -->
+          <line x1="210" y1="106" x2="210" y2="294" stroke="rgba(124,198,236,.5)" stroke-width="1.5" stroke-dasharray="5 5" />
+          <!-- cota ancho -->
+          <g stroke="#7cc6ec" stroke-width="1.4" fill="none">
+            <path d="M96 336h228" />
+            <path d="M96 328v16M324 328v16" />
+            <path d="M60 106v188" />
+            <path d="M52 106h16M52 294h16" />
+          </g>
+          <rect x="188" y="322" width="44" height="26" fill="#0e1215" />
+          <text x="210" y="340" class="lbl" text-anchor="middle">A</text>
+          <rect x="46" y="187" width="28" height="26" fill="#0e1215" />
+          <text x="60" y="205" class="lbl" text-anchor="middle">B</text>
+          <!-- indicación de apertura -->
+          <path d="M324 294a76 76 0 0 0-76-76" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none" stroke-dasharray="4 4" />
+          <text x="338" y="252" class="lbl lbl--sm">C</text>
+          <text x="96" y="88" class="note">vano — hueco de la pared</text>
+        </svg>
+        <figcaption class="mono">Esquema de referencia</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .amedida {
+    background: var(--ink);
+  }
+  .opts {
+    display: grid;
+    gap: clamp(1.4rem, 0.5rem + 2.4vw, 2.5rem);
+    padding-bottom: clamp(3rem, 1.6rem + 4vw, 5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .opt {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .opt__k {
+    color: #6fbde8;
+  }
+  .opt h3 {
+    font-size: var(--t-h4);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .opt p {
+    font-size: 0.93rem;
+    color: #9aa6ad;
+  }
+
+  .medir {
+    display: grid;
+    gap: clamp(2.5rem, 1rem + 5vw, 4.5rem);
+    align-items: center;
+    padding-top: clamp(3rem, 1.6rem + 4vw, 5rem);
+  }
+  .medir__eyebrow {
+    color: #6fbde8;
+    margin-bottom: 1rem;
+  }
+  .medir h3 {
+    font-size: var(--t-h3);
+    max-width: 23ch;
+  }
+  .medir__copy > p {
+    margin-top: 1.1rem;
+    max-width: 52ch;
+    color: #9aa6ad;
+  }
+  .medir__copy strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .medir__steps {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.85rem;
+  }
+  .medir__steps li {
+    display: flex;
+    gap: 0.95rem;
+    align-items: flex-start;
+  }
+  .medir__steps .mono {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border: 1px solid rgba(124, 198, 236, 0.45);
+    border-radius: 2px;
+    color: #7cc6ec;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+  .medir__steps div {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.93rem;
+  }
+  .medir__steps strong {
+    color: #fff;
+    font-weight: 600;
+  }
+  .medir__steps span:not(.mono) {
+    color: #9aa6ad;
+  }
+
+  .medir__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .medir__fig {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: center;
+  }
+  .medir__fig svg {
+    width: 100%;
+    max-width: 420px;
+  }
+  .medir__fig .lbl {
+    font-family: var(--f-mono);
+    font-size: 15px;
+    fill: #7cc6ec;
+    font-weight: 500;
+  }
+  .medir__fig .lbl--sm {
+    font-size: 13px;
+    fill: #9aa6ad;
+  }
+  .medir__fig .note {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    fill: #7d8a91;
+    text-transform: uppercase;
+  }
+  .medir__fig figcaption {
+    color: #7d8a91;
+    font-size: 0.6rem;
+  }
+
+  @media (min-width: 760px) {
+    .opts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 960px) {
+    .medir {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+</style>

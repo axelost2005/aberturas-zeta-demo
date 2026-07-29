@@ -1,0 +1,248 @@
+---
+import Icon from './Icon.astro';
+import { categorias, categoriaATipo, empresa, wa } from '../data/site.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="section catalogo" id="catalogo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="mono sec-head__eyebrow">Catálogo · 11 familias</p>
+      <h2>Todo lo que entra en un vano, resuelto en un solo lugar.</h2>
+      <p class="lead">
+        Del mosquitero a la puerta de entrada. Cada familia tiene medidas de
+        catálogo y también se fabrica a medida. Te pasamos el precio actualizado
+        por WhatsApp.
+      </p>
+    </div>
+
+    <ul class="cat-grid">
+      {categorias.map((c, i) => (
+        <li class="cat reveal" style={`--d:${(i % 3) * 80}ms`} id={`cat-${c.id}`}>
+          <article>
+            <div class={`cat__media cat__media--${c.ratio}`}>
+              <picture>
+                <source srcset={`${base}/img/${c.img}.avif`} type="image/avif" />
+                <source srcset={`${base}/img/${c.img}.webp`} type="image/webp" />
+                <img
+                  src={`${base}/img/${c.img}.jpg`}
+                  width="800"
+                  height="600"
+                  alt={`${c.nombre} — ${c.resumen}`}
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </picture>
+              {c.soloCotizacion && <span class="cat__flag mono">Se cotiza a pedido</span>}
+            </div>
+
+            <div class="cat__body">
+              <h3>{c.nombre}</h3>
+              <p class="cat__resumen">{c.resumen}</p>
+              <p class="cat__detalle">{c.detalle}</p>
+
+              <ul class="cat__specs">
+                {c.specs.map((s) => <li class="mono">{s}</li>)}
+              </ul>
+
+              <p class="cat__uso"><Icon name="check" class="i" />{c.uso}</p>
+
+              <div class="cat__acts">
+                <a
+                  class="btn btn--sm"
+                  href={wa(
+                    `Hola Aberturas Zeta, quiero consultar el precio de: ${c.nombre}. Mi consulta es:`
+                  )}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Consultar precio de ${c.nombre} por WhatsApp`}
+                >
+                  <Icon name="wa" class="btn__ico" />
+                  Consultar precio
+                </a>
+                <a
+                  class="link-arrow"
+                  href="#cotizador"
+                  data-cot-tipo={categoriaATipo[c.id]}
+                  aria-label={`Cargar medidas de ${c.nombre} en el cotizador`}
+                >
+                  Cargar medidas
+                  <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+
+    <div class="catalogo__nota reveal">
+      <Icon name="check" class="i" />
+      <p>
+        Las fotos corresponden a productos reales del catálogo de Aberturas Zeta.
+        Los precios se informan actualizados al momento de la consulta —
+        <a href={empresa.tiendaActual} target="_blank" rel="noopener">
+          también podés ver el listado completo en la tienda online
+        </a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalogo {
+    background: var(--bone);
+    border-block: 1px solid var(--line);
+  }
+  .cat-grid {
+    display: grid;
+    gap: clamp(1rem, 0.4rem + 1.6vw, 1.5rem);
+  }
+  .cat article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    transition: box-shadow 0.32s var(--ease), border-color 0.32s var(--ease),
+      transform 0.32s var(--ease);
+  }
+  .cat article:hover {
+    border-color: #d4cfc5;
+    box-shadow: 0 18px 44px -28px rgba(14, 18, 21, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .cat__media {
+    position: relative;
+    background: #fff;
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .cat__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s var(--ease);
+  }
+  .cat article:hover .cat__media img {
+    transform: scale(1.028);
+  }
+  .cat__media--wide {
+    aspect-ratio: 4 / 3;
+  }
+  .cat__media--tall {
+    aspect-ratio: 4 / 3;
+  }
+  .cat__flag {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.58rem;
+    border-radius: 2px;
+  }
+
+  .cat__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: clamp(1.25rem, 0.9rem + 1.1vw, 1.75rem);
+    flex: 1;
+  }
+  .cat h3 {
+    font-size: 1.24rem;
+  }
+  .cat__resumen {
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: -0.25rem;
+  }
+  .cat__detalle {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    color: var(--steel);
+  }
+  .cat__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+  .cat__specs li {
+    padding: 0.28rem 0.55rem;
+    background: var(--bone);
+    border: 1px solid var(--line-soft);
+    border-radius: 2px;
+    font-size: 0.6rem;
+    color: var(--graphite);
+    letter-spacing: 0.09em;
+  }
+  .cat__uso {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--graphite);
+    border-top: 1px solid var(--line-soft);
+  }
+  .cat__uso :global(.i) {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: var(--zeta-deep);
+    flex: none;
+  }
+  .cat__acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.1rem;
+    margin-top: 0.5rem;
+  }
+  .cat__acts .btn {
+    text-align: left;
+  }
+
+  .catalogo__nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    max-width: 74ch;
+    margin-top: clamp(2rem, 1.2rem + 2vw, 3rem);
+    padding-top: clamp(1.5rem, 1rem + 1.5vw, 2rem);
+    border-top: 1px solid var(--line);
+    font-size: 0.87rem;
+    color: var(--steel);
+  }
+  .catalogo__nota :global(.i) {
+    width: 16px;
+    height: 16px;
+    margin-top: 4px;
+    color: var(--zeta-deep);
+    flex: none;
+  }
+  .catalogo__nota a {
+    color: var(--zeta-deep);
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 700px) {
+    .cat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1080px) {
+    .cat-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

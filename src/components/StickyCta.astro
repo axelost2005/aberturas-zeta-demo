@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { cta } from '../data/site.js';
+---
+
+<div class="sticky" data-sticky hidden>
+  <a class="sticky__btn sticky__btn--primary" href="#cotizador">
+    <Icon name="ruler" class="i" />
+    Pedir presupuesto
+  </a>
+  <a
+    class="sticky__btn"
+    href={cta.presupuestoGeneral}
+    target="_blank"
+    rel="noopener"
+    aria-label="Consultar por WhatsApp"
+  >
+    <Icon name="wa" class="i" />
+    WhatsApp
+  </a>
+</div>
+
+<style>
+  .sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(105%);
+    transition: transform 0.35s var(--ease);
+  }
+  .sticky[data-show] {
+    transform: none;
+  }
+  .sticky[hidden] {
+    display: none;
+  }
+  .sticky__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 58px;
+    padding: 0.6rem 0.75rem;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .sticky__btn--primary {
+    background: var(--zeta-deep);
+  }
+  .sticky__btn :global(.i) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .sticky__btn:active {
+    filter: brightness(1.12);
+  }
+
+  @media (min-width: 900px) {
+    .sticky {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector('[data-sticky]') as HTMLElement | null;
+  if (bar && window.matchMedia('(max-width: 899px)').matches) {
+    bar.hidden = false;
+    const hero = document.getElementById('inicio');
+    const contacto = document.getElementById('contacto');
+    const cotizador = document.getElementById('cotizador');
+
+    // La barra aparece al pasar el hero y se retira sobre el cotizador y el
+    // bloque de contacto, donde los CTA ya están a la vista.
+    let pastHero = false;
+    let overCta = false;
+    const sync = () => bar.toggleAttribute('data-show', pastHero && !overCta);
+
+    if (hero) {
+      new IntersectionObserver(
+        ([e]) => {
+          pastHero = !e.isIntersecting;
+          sync();
+        },
+        { threshold: 0, rootMargin: '-70% 0px 0px 0px' }
+      ).observe(hero);
+    }
+    const zones = [cotizador, contacto].filter(Boolean) as Element[];
+    if (zones.length) {
+      const seen = new Set<Element>();
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+          overCta = seen.size > 0;
+          sync();
+        },
+        { threshold: 0.14 }
+      );
+      zones.forEach((z) => io.observe(z));
+    }
+  }
+</script>
