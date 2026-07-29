@@ -8,8 +8,14 @@ const {
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '');
-const ogImage = `${Astro.site}og-aberturas-zeta.jpg`.replace(/([^:])\/\//g, '$1/');
+// `Astro.site` no siempre trae barra final: se normaliza antes de resolver
+// nada contra ella, o las URLs absolutas salen pegadas (…-demoog-imagen.jpg).
+const raiz = new URL(Astro.site.href.replace(/\/?$/, '/'));
+// `pathname` ya incluye el `base`, así que se resuelve contra el origen.
+// Con barra final, que es la URL que efectivamente sirve GitHub Pages.
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), raiz.origin).href;
+const abs = (ruta) => new URL(ruta, raiz).href;
+const ogImage = abs('og-aberturas-zeta.jpg');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -20,7 +26,7 @@ const jsonLd = {
     'Fábrica y venta de aberturas: ventanas corredizas, puertas de chapa y aluminio, puertas reja, rejas, mosquiteros, persianas PVC, aireadores y placas de interior. Productos estándar y fabricación a medida, con servicio de colocación.',
   url: canonical,
   image: ogImage,
-  logo: `${Astro.site}img/logo-zeta.png`.replace(/([^:])\/\//g, '$1/'),
+  logo: abs('img/logo-zeta.png'),
   telephone: '+54 341 549-3327',
   email: empresa.email,
   address: {
